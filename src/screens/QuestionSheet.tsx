@@ -72,7 +72,6 @@ export function QuestionSheet({ journal, state, setState, height, bottom }: {
           </View>
           <View style={s.titleRow}>
             <Text accessibilityRole="header" style={s.h1}>{journal.question(today.m, today.d)}</Text>
-            {!editing && bookmarkButton}
           </View>
           <View style={s.card}>
             {editing ? (
@@ -111,7 +110,10 @@ export function QuestionSheet({ journal, state, setState, height, bottom }: {
                 <Text style={s.answer}>{answer}</Text>
                 <View style={s.foot}>
                   <View style={s.savedRow}><CheckBadge /><Text style={s.savedText}>Saved for {today.y}</Text></View>
-                  <Press onPress={() => setState({ editing: true, draft: answer })} style={s.edit}><Text style={s.editText}>Edit</Text></Press>
+                  <View style={s.actions}>
+                    {bookmarkButton}
+                    <Press onPress={() => setState({ editing: true, draft: answer })} style={s.edit}><Text style={s.editText}>Edit</Text></Press>
+                  </View>
                 </View>
               </>
             )}

@@ -18,10 +18,11 @@ export function TodayScreen({ journal, top, openQA, onHeaderLayout }: {
   const { today, todayKey, dayNumber } = journal;
   const { width } = useWindowDimensions();
   const stageWidth = width;
-  const wristWidth = stageWidth * 2.15;
+  const WRIST_SOURCE_ANCHOR_X = 1074 / 2148;
+  const WRIST_SOURCE_ANCHOR_Y = 366 / 732;
+  const wristWidth = stageWidth * 2.15 * 1.77;
   const wristHeight = wristWidth * 732 / 2148;
-  const wristOverhang = wristWidth * 0.10;
-  const watchSize = wristWidth * 0.25 * 1.3;
+  const watchSize = stageWidth * 2.15 * 0.25 * 1.3;
   const answered = journal.answers.has(todayKey);
   const day = dayNumber.toLocaleString('en-US');
   return (
@@ -38,12 +39,13 @@ export function TodayScreen({ journal, top, openQA, onHeaderLayout }: {
           <Image source={wristImage} accessible={false} style={[s.wrist, {
             width: wristWidth,
             height: wristHeight,
-            right: -wristOverhang,
+            left: stageWidth / 2 - wristWidth * WRIST_SOURCE_ANCHOR_X,
+            top: -wristHeight * 0.12 + 3,
           }]} />
           <View style={{
             position: 'absolute',
             left: (stageWidth - watchSize) / 2,
-            top: (wristHeight - watchSize) / 2,
+            top: wristHeight * WRIST_SOURCE_ANCHOR_Y - watchSize / 2,
           }}>
             <Watch y={today.y} m={today.m} d={today.d} size={watchSize} />
           </View>
