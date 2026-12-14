@@ -1,0 +1,367 @@
+code,date,question
+PG-Q001,01-01,"Se pudesse lançar um feitiço de uma linha sobre o seu eu deste ano, qual seria?"
+PG-Q002,01-02,Apresente o seu eu de hoje em três palavras.
+PG-Q003,01-03,Qual é o papel de parede do seu celular agora?
+PG-Q004,01-04,Qual é a taxa de sobrevivência da sua resolução de Ano-Novo até agora?
+PG-Q005,01-05,Que música você anda ouvindo sem parar ultimamente?
+PG-Q006,01-06,Quem foi a primeira pessoa com quem você falou hoje?
+PG-Q007,01-07,Qual foi a melhor mordida do seu dia?
+PG-Q008,01-08,O que ocupa a maior parte do seu tempo ultimamente?
+PG-Q009,01-09,O que mais mudou em você em comparação com um ano atrás?
+PG-Q010,01-10,Descreva a sua roupa de hoje em uma palavra.
+PG-Q011,01-11,O que você mais quer ter agora?
+PG-Q012,01-12,Quem mais te faz rir ultimamente?
+PG-Q013,01-13,Cite um lugar que você quer conhecer este ano.
+PG-Q014,01-14,Cite três coisas que estão na sua bolsa ou nos seus bolsos agora.
+PG-Q015,01-15,Que coisinha te ajudou a aguentar o dia de hoje?
+PG-Q016,01-16,"Se você renascesse como um animal, qual seria?"
+PG-Q017,01-17,Que habilidade você está subindo de nível em segredo ultimamente?
+PG-Q018,01-18,Qual é o seu lanchinho favorito agora?
+PG-Q019,01-19,Com quem você mais conversa ultimamente?
+PG-Q020,01-20,Que parte do dia é só sua?
+PG-Q021,01-21,"Se dinheiro não fosse problema, como você passaria seus dias?"
+PG-Q022,01-22,Qual é a frase que você mais repete para si ultimamente?
+PG-Q023,01-23,Qual foi um momento de sorte hoje?
+PG-Q024,01-24,Quem o seu algoritmo acha que você é ultimamente?
+PG-Q025,01-25,Qual foi a primeira coisa que você terminou hoje?
+PG-Q026,01-26,O que nunca falta na sua geladeira ultimamente?
+PG-Q027,01-27,Como seus amigos te apresentariam em uma frase?
+PG-Q028,01-28,Que hashtag combina com você ultimamente?
+PG-Q029,01-29,O que você espera do seu eu do mês que vem?
+PG-Q030,01-30,Que cena te fez sorrir esta semana?
+PG-Q031,01-31,Que nota de 0 a 10 você daria ao seu eu de janeiro? Por quê?
+PG-Q032,02-01,Quem você quer ver este mês?
+PG-Q033,02-02,De que cor ou estampa são as meias que você está usando hoje?
+PG-Q034,02-03,"Se o seu humor de hoje fosse um clima, qual seria?"
+PG-Q035,02-04,O que você anda assistindo ultimamente?
+PG-Q036,02-05,Qual foi a mensagem mais bem-vinda que você recebeu recentemente?
+PG-Q037,02-06,Que frase você ouviu hoje e vale a pena guardar?
+PG-Q038,02-07,"De 0 a 10, quão difícil está o seu trabalho ou estudo ultimamente?"
+PG-Q039,02-08,Qual foi a primeira coisa que você viu hoje de manhã?
+PG-Q040,02-09,Que profissão você experimentaria por apenas um dia?
+PG-Q041,02-10,Que limite você mantém até com as pessoas mais próximas?
+PG-Q042,02-11,Qual é uma pequena teimosia sua ultimamente?
+PG-Q043,02-12,Quem é o seu personagem favorito ultimamente?
+PG-Q044,02-13,Quando a gentileza de alguém derreteu seu coração recentemente?
+PG-Q045,02-14,Como você demonstra amor ou carinho ultimamente?
+PG-Q046,02-15,"Se a sua vida agora fosse uma série, de que gênero seria?"
+PG-Q047,02-16,O que você mais come no jantar ultimamente?
+PG-Q048,02-17,"O que pareceu um fracasso recentemente, mas te ensinou algo?"
+PG-Q049,02-18,"Se pudesse partir agora mesmo, para onde iria?"
+PG-Q050,02-19,Com quem você gostaria de dividir uma refeição ultimamente?
+PG-Q051,02-20,Quando você se sentiu mais em paz hoje?
+PG-Q052,02-21,Do que você ainda gosta mesmo estando fora de moda?
+PG-Q053,02-22,Que lado surpreendente seu a maioria das pessoas não conhece?
+PG-Q054,02-23,Que sons você consegue ouvir agora?
+PG-Q055,02-24,"A quem você tem gratidão, mas ainda não contou?"
+PG-Q056,02-25,Que app ou ferramenta você usou pela primeira vez recentemente?
+PG-Q057,02-26,"Daqui a um ano, onde você estará e o que estará fazendo?"
+PG-Q058,02-27,Que agrado você se deu hoje?
+PG-Q059,02-28,"Olhando para fevereiro, que cena você quer guardar?"
+PG-Q060,02-29,Hoje só acontece a cada quatro anos. Que desejo você quer realizar até o próximo 29 de fevereiro?
+PG-Q061,03-01,O que você quer começar este mês?
+PG-Q062,03-02,Que cor representa você hoje?
+PG-Q063,03-03,Que pequena mudança transformou seu dia a dia ultimamente?
+PG-Q064,03-04,Que área ou assunto mais te interessa ultimamente?
+PG-Q065,03-05,O que você mais bebe ultimamente?
+PG-Q066,03-06,Quem é alguém novo que você conheceu recentemente?
+PG-Q067,03-07,O que foi surpreendentemente bom hoje?
+PG-Q068,03-08,O que antes importava muito e hoje importa menos?
+PG-Q069,03-09,Onde você passou mais tempo hoje?
+PG-Q070,03-10,Qual hábito atual você quer manter daqui a cinco anos?
+PG-Q071,03-11,Que ponto forte você descobriu ao resolver algo difícil recentemente?
+PG-Q072,03-12,Que objeto mostra melhor o seu gosto ultimamente?
+PG-Q073,03-13,Com quem você se abre mais facilmente ultimamente?
+PG-Q074,03-14,Qual emoji você mais usa ultimamente?
+PG-Q075,03-15,"Se todas as notificações do celular ficassem desligadas por um dia, o que você faria?"
+PG-Q076,03-16,Quando você ficou feliz só porque outra pessoa estava feliz?
+PG-Q077,03-17,Que atividade ao ar livre você quer fazer na próxima estação?
+PG-Q078,03-18,Qual foi o seu horário de maior foco hoje?
+PG-Q079,03-19,Qual é a sua combinação de cores favorita ultimamente?
+PG-Q080,03-20,Qual é um princípio que você quer manter nos seus relacionamentos?
+PG-Q081,03-21,Que dois lados da sua personalidade se contradizem?
+PG-Q082,03-22,O que você almoçou hoje?
+PG-Q083,03-23,Qual foi a melhor notícia que você ouviu hoje?
+PG-Q084,03-24,O que você tentaria se não tivesse medo de falhar?
+PG-Q085,03-25,O que você mais pesquisa ultimamente?
+PG-Q086,03-26,Qual é o título de algo que você leu recentemente?
+PG-Q087,03-27,O que te fez rir muito com alguém recentemente?
+PG-Q088,03-28,O que mais te esgota ultimamente?
+PG-Q089,03-29,Qual é o sinal mais claro que o seu corpo está te dando ultimamente?
+PG-Q090,03-30,Pelo que você se elogiaria hoje?
+PG-Q091,03-31,Em que você gastou mais coragem este mês?
+PG-Q092,04-01,"Se pudesse contar uma mentirinha inofensiva hoje, qual seria?"
+PG-Q093,04-02,Que item essencial escondido mantém o seu dia funcionando ultimamente?
+PG-Q094,04-03,O que você comprou recentemente que superou as expectativas?
+PG-Q095,04-04,"Num dia cansativo, qual foi o pequeno alívio?"
+PG-Q096,04-05,Qual foi o primeiro cumprimento que você deu a alguém hoje?
+PG-Q097,04-06,Por qual dia deste mês você mais espera?
+PG-Q098,04-07,"Na hora de escolher um trabalho, o que vem primeiro: dinheiro ou propósito?"
+PG-Q099,04-08,"Qual é a coisa mais ""você"" do seu quarto agora?"
+PG-Q100,04-09,Por onde você mais caminha ultimamente?
+PG-Q101,04-10,"Se uma loja de conveniência te desse uma prateleira só sua, o que você colocaria nela?"
+PG-Q102,04-11,O que pareceu mais bonito para você hoje?
+PG-Q103,04-12,Por que a distância entre você e alguém mudou recentemente?
+PG-Q104,04-13,O que você quer conferir consigo daqui a um ano?
+PG-Q105,04-14,Qual problema você resolveu por conta própria hoje?
+PG-Q106,04-15,Que gosto seu é bom demais para abandonar por causa da opinião dos outros?
+PG-Q107,04-16,Que chatice do dia a dia você mais gostaria de cortar agora?
+PG-Q108,04-17,O que as coisas que você ama há muito tempo têm em comum?
+PG-Q109,04-18,Quando você foi gentil consigo recentemente?
+PG-Q110,04-19,De quem é o rosto que você mais quer ver agora?
+PG-Q111,04-20,"Se você deixasse uma avaliação com estrelas para o que está fazendo agora, o que escreveria?"
+PG-Q112,04-21,Que emoji você mandaria para o seu eu do futuro?
+PG-Q113,04-22,Que regra você aplica com rigor só para você?
+PG-Q114,04-23,Que objeto você segurou por mais tempo hoje?
+PG-Q115,04-24,Que app você mais usa ultimamente?
+PG-Q116,04-25,Qual notificação recente te deixou mais feliz?
+PG-Q117,04-26,"Se tivesse que levar um amigo para uma ilha deserta, quem seria e por quê?"
+PG-Q118,04-27,Que frase você anda repetindo muito ultimamente?
+PG-Q119,04-28,O que você faz agora que o seu eu do futuro vai agradecer?
+PG-Q120,04-29,Como é a sua noite de dia útil ideal?
+PG-Q121,04-30,Qual foi o pequeno momento feliz deste mês?
+PG-Q122,05-01,A quem você quer agradecer este mês?
+PG-Q123,05-02,Que roupa você mais usa ultimamente?
+PG-Q124,05-03,Que marca ou loja você mais frequenta ultimamente?
+PG-Q125,05-04,O que ficou mais fácil hoje graças a outra pessoa?
+PG-Q126,05-05,Apresente o seu eu de hoje ao seu eu criança em uma linha.
+PG-Q127,05-06,Que presente você gostaria de ganhar no próximo aniversário?
+PG-Q128,05-07,Que feedback ou elogio você recebeu hoje?
+PG-Q129,05-08,O que você diria agora a alguém que te criou ou cuidou de você?
+PG-Q130,05-09,Que cheiro marcou o seu dia hoje?
+PG-Q131,05-10,Que tendência você experimentou e percebeu que não tinha nada a ver com você?
+PG-Q132,05-11,Que momento comum você só depois percebeu que era precioso?
+PG-Q133,05-12,O que você descobriu sobre si recentemente?
+PG-Q134,05-13,Com quem você prefere ligar a mandar mensagem ultimamente?
+PG-Q135,05-14,Que coragem sua de hoje você quer passar para o seu eu do futuro?
+PG-Q136,05-15,Que habilidade útil sua nunca caberia num currículo?
+PG-Q137,05-16,Como você se locomoveu hoje?
+PG-Q138,05-17,Que perfume ou aroma você ama ultimamente?
+PG-Q139,05-18,Quem te fez sorrir hoje?
+PG-Q140,05-19,Qual é o momento em que você decide confiar em alguém?
+PG-Q141,05-20,De que pequena coisa você se orgulha ultimamente?
+PG-Q142,05-21,Que arquivo ou programa você mais abre ultimamente?
+PG-Q143,05-22,Que planta ou animal você gostaria de criar um dia?
+PG-Q144,05-23,Que sensação o seu quarto ou a sua casa te dá ultimamente?
+PG-Q145,05-24,A alegria cresce mais quando você guarda ou quando compartilha?
+PG-Q146,05-25,Que comida estava mais gostosa do que você esperava recentemente?
+PG-Q147,05-26,O que te ajudou a entender o ponto de vista de alguém recentemente?
+PG-Q148,05-27,Que traço do seu jeito de ser você passou a aceitar?
+PG-Q149,05-28,O que deu certo recentemente porque você pediu ajuda?
+PG-Q150,05-29,Onde você mais ficou sentado hoje?
+PG-Q151,05-30,Que meta futura precisa de uma pequena preparação agora?
+PG-Q152,05-31,"Quem foi a pessoa a quem você mais agradeceu este mês, e por quê?"
+PG-Q153,06-01,O que você quer concluir na segunda metade do ano?
+PG-Q154,06-02,Resuma o primeiro semestre do seu ano em uma frase.
+PG-Q155,06-03,Qual é a última coisa que você faz antes de dormir ultimamente?
+PG-Q156,06-04,Que destino de viagem mais te atrai ultimamente?
+PG-Q157,06-05,O que você gosta de fazer com alguém ultimamente?
+PG-Q158,06-06,O que você usou hoje sem pensar e faria muita falta?
+PG-Q159,06-07,Que atividade você quer experimentar no ano que vem?
+PG-Q160,06-08,Como você está separando trabalho e descanso ultimamente?
+PG-Q161,06-09,"Se você ganhasse um prêmio hoje, qual seria o nome dele?"
+PG-Q162,06-10,Como está a vista da sua janela agora?
+PG-Q163,06-11,O que antes parecia estranho e hoje você curte?
+PG-Q164,06-12,Quando a consideração de alguém te mudou recentemente?
+PG-Q165,06-13,Que frase sincera você gostaria de mandar para alguém agora?
+PG-Q166,06-14,O que você terminou recentemente e sentiu um peso sair das costas?
+PG-Q167,06-15,"Se pudesse guardar todo o tempo que gasta se preocupando, em que o usaria?"
+PG-Q168,06-16,O que te dá confiança ultimamente?
+PG-Q169,06-17,O que você sempre compra no mercado ultimamente?
+PG-Q170,06-18,O que você anda reassistindo ultimamente?
+PG-Q171,06-19,O que te deu um friozinho na barriga hoje?
+PG-Q172,06-20,O que torna uma conversa confortável para você?
+PG-Q173,06-21,Em quantos por cento está a sua bateria de foco ultimamente?
+PG-Q174,06-22,"O que você adiou por medo, mas ainda quer fazer?"
+PG-Q175,06-23,Que pequeno projeto você adoraria criar agora?
+PG-Q176,06-24,Que parte do dia parece especialmente longa ultimamente?
+PG-Q177,06-25,Que música de trilha sonora de filme combina com você agora?
+PG-Q178,06-26,Que parte da sua vida já parece nota dez?
+PG-Q179,06-27,Quem entrou na sua lista de contatos recentemente?
+PG-Q180,06-28,O que te impede de desistir do seu trabalho ou estudo?
+PG-Q181,06-29,O que as pessoas mais te dizem ultimamente?
+PG-Q182,06-30,Que escolha do primeiro semestre você quer continuar apoiando?
+PG-Q183,07-01,Como você mais quer se divertir este mês?
+PG-Q184,07-02,Qual hobby mais te prende ultimamente?
+PG-Q185,07-03,O clima de hoje combinou com o seu humor?
+PG-Q186,07-04,Qual é o assunto do momento nos seus grupos de conversa?
+PG-Q187,07-05,O que você quer fazer nas próximas folgas?
+PG-Q188,07-06,Que estação combina com o seu eu de hoje?
+PG-Q189,07-07,Que habilidade você gostaria de aprender ultimamente?
+PG-Q190,07-08,O que recarrega o seu humor por bastante tempo ultimamente?
+PG-Q191,07-09,Que detalhe da natureza chamou a sua atenção recentemente?
+PG-Q192,07-10,O que mais tem enchido a sua galeria de fotos ultimamente?
+PG-Q193,07-11,Como você tem saído com os amigos ultimamente?
+PG-Q194,07-12,"Que escolha te aproxima do ""eu verdadeiro"" em vez do ""eu bem-sucedido""?"
+PG-Q195,07-13,Que prato de outro país você quer provar pelo menos uma vez?
+PG-Q196,07-14,Em que posição o seu corpo ficou mais confortável hoje?
+PG-Q197,07-15,Que pequeno luxo você se permitiu hoje?
+PG-Q198,07-16,O que você aprendeu recentemente com o jeito de alguém trabalhar?
+PG-Q199,07-17,Como você escolhe o que assistir ou ler ultimamente?
+PG-Q200,07-18,Quando você se identificou com algo que alguém disse hoje?
+PG-Q201,07-19,Qual é a diferença entre o você que os outros veem e o você que você sente?
+PG-Q202,07-20,Que lembrança você quer criar antes do fim do ano?
+PG-Q203,07-21,Quais 10 minutos de hoje você reviveria?
+PG-Q204,07-22,Onde você encontrou diversão inesperada recentemente?
+PG-Q205,07-23,Que estilo você adora usar ultimamente?
+PG-Q206,07-24,Que palavra ou curiosidade nova você aprendeu recentemente?
+PG-Q207,07-25,"Para você, o que faz alguém ser um bom amigo?"
+PG-Q208,07-26,O que antes era difícil e agora é fácil para você?
+PG-Q209,07-27,O que vai estar mais diferente no mundo daqui a 10 anos?
+PG-Q210,07-28,Que pequena pausa do seu dia você mais valoriza ultimamente?
+PG-Q211,07-29,"Se hoje tivesse um título, qual seria?"
+PG-Q212,07-30,O que as obras às quais você sempre volta têm em comum?
+PG-Q213,07-31,Que valor este mês fez você querer proteger?
+PG-Q214,08-01,Que tipo de descanso você quer se dar este mês?
+PG-Q215,08-02,"De 0 a 10, como está a sua energia ultimamente?"
+PG-Q216,08-03,"Quando foi a última vez que você pensou: ""Ah, agora sim, consigo respirar""?"
+PG-Q217,08-04,Que café ou lugar você mais frequenta ultimamente?
+PG-Q218,08-05,Com quem você tem vontade de voltar a falar?
+PG-Q219,08-06,O que tem atrapalhado o seu foco no trabalho ou nos estudos ultimamente?
+PG-Q220,08-07,Que utensílio para a casa você gostaria de ter um dia?
+PG-Q221,08-08,"Hoje é o Dia Internacional do Gato! Se um gato te observasse hoje, o que escreveria no diário dele?"
+PG-Q222,08-09,Você sente culpa quando descansa? Por quê?
+PG-Q223,08-10,Qual é a cena mais marcante de algo que você assistiu recentemente?
+PG-Q224,08-11,Quando você sentiu gratidão durante uma refeição hoje?
+PG-Q225,08-12,Como está o equilíbrio entre o seu tempo sozinho e com outras pessoas ultimamente?
+PG-Q226,08-13,"Num mundo imprevisível, o que você realmente consegue controlar?"
+PG-Q227,08-14,Que atividade faz o tempo sumir para você ultimamente?
+PG-Q228,08-15,Qual é a única coisa que você ainda faz nos dias de não fazer nada?
+PG-Q229,08-16,Qual foi a menor coisa que você deixou para depois hoje?
+PG-Q230,08-17,O que as coisas que te confortam ultimamente têm em comum?
+PG-Q231,08-18,"Se a felicidade fosse uma caixa por assinatura, o que não poderia faltar dentro?"
+PG-Q232,08-19,Que palavras carinhosas você mais usa ultimamente?
+PG-Q233,08-20,Que idioma você gostaria de aprender a seguir?
+PG-Q234,08-21,"O que você quer continuar fazendo à mão, sem nunca automatizar?"
+PG-Q235,08-22,Que regra pessoal você mais quer manter ultimamente?
+PG-Q236,08-23,Qual foi a coisa mais confortável que você vestiu ou usou hoje?
+PG-Q237,08-24,Quem é o seu YouTuber ou criador de conteúdo favorito ultimamente?
+PG-Q238,08-25,"Qual é o papel mais importante da família, ou de quem é como família?"
+PG-Q239,08-26,"Daqui a cinco anos, que atitude você quer ter mais do que qualquer habilidade?"
+PG-Q240,08-27,Qual é um novo desafio realista para você agora?
+PG-Q241,08-28,O que você mais disse hoje?
+PG-Q242,08-29,Quando você percebeu recentemente que tinha se subestimado?
+PG-Q243,08-30,Que palavras simples te confortaram recentemente?
+PG-Q244,08-31,"O que saiu diferente do esperado este mês, mas de um jeito bom?"
+PG-Q245,09-01,Que hábito você quer retomar este mês?
+PG-Q246,09-02,De que palavra você mais precisa agora?
+PG-Q247,09-03,Como é a sua rotina matinal ultimamente?
+PG-Q248,09-04,Que comida descreve o seu gosto agora?
+PG-Q249,09-05,Que objeto você acha que ainda estará usando daqui a cinco anos?
+PG-Q250,09-06,Quem está na foto mais recente que você tirou com alguém?
+PG-Q251,09-07,Como você enxerga hoje uma fase difícil da sua vida?
+PG-Q252,09-08,O que te motiva ultimamente?
+PG-Q253,09-09,Resuma em uma palavra o que anda na sua cabeça ultimamente.
+PG-Q254,09-10,O que nunca falta na sua mesa ou espaço de trabalho ultimamente?
+PG-Q255,09-11,Que gíria da moda já entrou no seu jeito de falar?
+PG-Q256,09-12,O que desfez um mal-entendido recentemente?
+PG-Q257,09-13,Que desperdício de tempo você quer cortar no ano que vem?
+PG-Q258,09-14,Que pequena alegria te espera no fim do dia ultimamente?
+PG-Q259,09-15,Quando você sentiu que estava melhorando em algo recentemente?
+PG-Q260,09-16,Quando os seus valores e as suas ações saem de sintonia?
+PG-Q261,09-17,Existe algum sentido ou habilidade que você está perdendo por causa da praticidade?
+PG-Q262,09-18,Que loja ou lugar novo você descobriu recentemente?
+PG-Q263,09-19,Quem te conhece melhor ultimamente?
+PG-Q264,09-20,Que música você recomendaria para o seu eu do ano que vem?
+PG-Q265,09-21,Que conveniência da sua vida existe graças ao esforço de outra pessoa?
+PG-Q266,09-22,Se só pudesse escolher um: aquilo em que você é bom ou aquilo que você ama?
+PG-Q267,09-23,Que objeto pessoal mostra melhor a sua personalidade agora?
+PG-Q268,09-24,Como você está cuidando de si ultimamente?
+PG-Q269,09-25,O que os seus gastos atuais vão deixar para o seu eu do futuro?
+PG-Q270,09-26,O que você gostaria que as pessoas próximas dissessem com mais frequência?
+PG-Q271,09-27,Que cena de hoje você quer lembrar daqui a um ano?
+PG-Q272,09-28,Que coisinha te fez rir hoje?
+PG-Q273,09-29,Descreva como você está hoje com um emoji.
+PG-Q274,09-30,No que você mais pensou este mês?
+PG-Q275,10-01,Que programa cultural você quer curtir este mês?
+PG-Q276,10-02,De que ou de quem você é fã ultimamente?
+PG-Q277,10-03,O que você costuma comer no café da manhã ultimamente?
+PG-Q278,10-04,"Que coisa do dia a dia hoje te traz gratidão, mas antes passava despercebida?"
+PG-Q279,10-05,Que pequena promessa você vai se fazer esta semana?
+PG-Q280,10-06,Quem compartilha do seu gosto ultimamente?
+PG-Q281,10-07,Que ferramenta de produtividade você mais usa ultimamente?
+PG-Q282,10-08,O que você sempre diz quando recomenda algo que ama?
+PG-Q283,10-09,"Quando a escolha segura e a escolha empolgante se chocam, qual você escolhe?"
+PG-Q284,10-10,Que paisagem te fez parar por um instante hoje?
+PG-Q285,10-11,Que elogio você quer lembrar por muito tempo?
+PG-Q286,10-12,Qual é a página mais em branco do manual de instruções do seu sonho?
+PG-Q287,10-13,Que exposição ou show você quer ver agora?
+PG-Q288,10-14,Quando você foi um bom amigo para alguém?
+PG-Q289,10-15,Como você reconhece um bom colega de equipe?
+PG-Q290,10-16,"Se você tivesse um apelido ultimamente, qual seria?"
+PG-Q291,10-17,Qual é a primeira coisa que você faz ao chegar em casa ultimamente?
+PG-Q292,10-18,Quando o esforço de alguém te impressionou recentemente?
+PG-Q293,10-19,Que pessoa ou acontecimento mais moldou o seu gosto?
+PG-Q294,10-20,Que pequeno hábito você daria de presente ao seu eu do futuro?
+PG-Q295,10-21,Para quem você quer torcer ultimamente?
+PG-Q296,10-22,Que hábito novo você começou recentemente?
+PG-Q297,10-23,Que escolha deste ano vai ajudar o seu eu do futuro?
+PG-Q298,10-24,Qual é a ferramenta mais prática da sua vida agora?
+PG-Q299,10-25,"Se tivesse que escolher agora uma série ou filme favorito de todos os tempos, qual seria?"
+PG-Q300,10-26,O que você quer comemorar mesmo que ninguém perceba?
+PG-Q301,10-27,"Que futuro você quer, mesmo que ninguém o inveje?"
+PG-Q302,10-28,Até onde você consegue respeitar valores diferentes dos seus?
+PG-Q303,10-29,"Se o seu eu de hoje fosse um petisco, qual seria?"
+PG-Q304,10-30,Quando você percebeu o seu gosto mudando recentemente?
+PG-Q305,10-31,É Halloween: que máscara ou hábito você tirou este mês?
+PG-Q306,11-01,Que gentileza você quer retribuir este mês?
+PG-Q307,11-02,Que item de decoração você está amando ultimamente?
+PG-Q308,11-03,Por qual pessoa você sentiu gratidão hoje?
+PG-Q309,11-04,Qual é o seu tempo médio de tela esta semana?
+PG-Q310,11-05,Para onde vai a maior parte da sua energia ultimamente?
+PG-Q311,11-06,"Se pudesse viajar no tempo agora, que ano visitaria?"
+PG-Q312,11-07,Quem é a sua referência ultimamente?
+PG-Q313,11-08,Que compra deste mês você pagaria de novo com prazer?
+PG-Q314,11-09,Qual é o assunto mais fácil para você conversar ultimamente?
+PG-Q315,11-10,O que você só percebeu que era precioso depois de perder?
+PG-Q316,11-11,"Que parte de você não vai mudar, mesmo que a vida mude de direção?"
+PG-Q317,11-12,O que você colocou no carrinho recentemente e nunca comprou?
+PG-Q318,11-13,A que horas você pisou lá fora pela primeira vez hoje?
+PG-Q319,11-14,De quem você gostaria de se aproximar ultimamente?
+PG-Q320,11-15,O que você fica conferindo sem parar enquanto espera notícias ultimamente?
+PG-Q321,11-16,Que tipo de pessoa você gostaria de conhecer no futuro?
+PG-Q322,11-17,Qual é um hábito seu que você gostaria de corrigir?
+PG-Q323,11-18,Qual foi o momento mais caloroso do seu dia?
+PG-Q324,11-19,Que paisagem do seu bairro você registraria antes que desaparecesse?
+PG-Q325,11-20,Para onde vai a maior parte do seu dinheiro ultimamente?
+PG-Q326,11-21,De onde vêm os padrões que se repetem nos seus relacionamentos?
+PG-Q327,11-22,Qual foi a melhor coisa que você fez este ano?
+PG-Q328,11-23,O que te fez rir mais alto recentemente?
+PG-Q329,11-24,Quem ou o que te ajudou a seguir em frente este ano?
+PG-Q330,11-25,Aonde você quer ir no ano que vem?
+PG-Q331,11-26,Qual é a sua roupa de ficar em casa favorita ultimamente?
+PG-Q332,11-27,"Escolha o seu ""melhor do ano"", em qualquer categoria."
+PG-Q333,11-28,Que relação se tornou preciosa para você este ano?
+PG-Q334,11-29,"Se ninguém esperasse nada de você por um dia, o que você faria?"
+PG-Q335,11-30,Que escolha deste mês você continuaria apoiando no ano que vem?
+PG-Q336,12-01,O que você quer encerrar antes de o ano acabar?
+PG-Q337,12-02,Defina o seu eu deste ano em uma palavra.
+PG-Q338,12-03,O que você diria para você num dia em que errou?
+PG-Q339,12-04,Que copo ou caneca você mais usa ultimamente?
+PG-Q340,12-05,Que música você mais ouviu este ano?
+PG-Q341,12-06,Com quem você mais trocou mensagens este ano?
+PG-Q342,12-07,Em que você sente que mais cresceu este ano?
+PG-Q343,12-08,Que expectativa você decidiu deixar ir recentemente?
+PG-Q344,12-09,Aonde você mais foi este ano?
+PG-Q345,12-10,"Se você desse um título a uma diversão que te encontrou por acaso recentemente, qual seria?"
+PG-Q346,12-11,Que pergunta você quer se fazer daqui a um ano?
+PG-Q347,12-12,Que obra definiu o seu gosto este ano?
+PG-Q348,12-13,Escreva uma carta de uma linha para a pessoa a quem você mais agradece este ano.
+PG-Q349,12-14,"Que lado seu, desconhecido mas bem-vindo, apareceu ultimamente?"
+PG-Q350,12-15,Que erro te ensinou mais este ano?
+PG-Q351,12-16,Qual é a sua pequena recompensa diária ultimamente?
+PG-Q352,12-17,Quem teve consideração com você hoje?
+PG-Q353,12-18,"Seja lá o que você acabe fazendo, de que parte do seu dia você nunca vai abrir mão?"
+PG-Q354,12-19,Qual foi a melhor compra que você fez este ano?
+PG-Q355,12-20,"Quando alguém está passando por dificuldades, que ajuda você quer oferecer primeiro?"
+PG-Q356,12-21,Qual foi o seu hábito MVP deste ano?
+PG-Q357,12-22,O que você mais comeu este ano?
+PG-Q358,12-23,O que aconteceu este ano que pareceu um presente inesperado?
+PG-Q359,12-24,Com quem você quer estar hoje?
+PG-Q360,12-25,Qual foi o gesto mais caloroso que alguém teve com você este ano?
+PG-Q361,12-26,Que notícia você gostaria de dar ao seu eu daqui a um ano?
+PG-Q362,12-27,Em que novo interesse você quer mergulhar no ano que vem?
+PG-Q363,12-28,O que você mais agradece a si este ano?
+PG-Q364,12-29,Que lição te pegou de surpresa este ano?
+PG-Q365,12-30,"Se pudesse lançar um feitiço de uma linha sobre o seu eu do ano que vem, qual seria?"
+PG-Q366,12-31,Qual é a mudança mais preciosa que este ano deixou em você?
