@@ -4,27 +4,18 @@ import Constants from 'expo-constants';
 import { APP_INFO } from '../appInfo';
 import { CheckMark, ChevronLeft, ChevronRight } from '../svg/Icons';
 import { Press } from '../ui';
-import { c, cardShadow, easeOut, MONTHS, T_MOVE } from '../theme';
+import { c, cardShadow, easeOut, T_MOVE } from '../theme';
+import { monthYear, type Strings } from '../i18n';
 import { parseKey } from '../dates';
-import { deviceLocale, type QuestionLanguage, type QuestionLocale } from '../questions';
+import type { QuestionLanguage, QuestionLocale } from '../questions';
 import type { Journal } from '../useJournal';
+import { ReminderSettings } from './ReminderSettings';
 
 const LANGS: [QuestionLocale, string][] = [
   ['en', 'English'], ['ko', '한국어'], ['ja', '日本語'], ['zh-CN', '简体中文'],
   ['zh-TW', '繁體中文 (台灣)'], ['zh-HK', '繁體中文 (香港)'], ['pt-BR', 'Português (Brasil)'], ['es', 'Español'], ['fr', 'Français'],
 ];
 
-const LANGUAGE_COPY: Record<QuestionLocale, { title: string; question: string; system: string }> = {
-  en: { title: 'Language', question: 'Question language', system: 'Follow device language' },
-  ko: { title: '언어', question: '질문 언어', system: '기기 언어 따르기' },
-  ja: { title: '言語', question: '質問の言語', system: '端末の言語に合わせる' },
-  'zh-CN': { title: '语言', question: '问题语言', system: '跟随设备语言' },
-  'zh-TW': { title: '語言', question: '問題語言', system: '跟隨裝置語言' },
-  'zh-HK': { title: '語言', question: '問題語言', system: '跟隨裝置語言' },
-  'pt-BR': { title: 'Idioma', question: 'Idioma das perguntas', system: 'Usar o idioma do dispositivo' },
-  es: { title: 'Idioma', question: 'Idioma de las preguntas', system: 'Usar el idioma del dispositivo' },
-  fr: { title: 'Langue', question: 'Langue des questions', system: 'Utiliser la langue de l’appareil' },
-};
 
 const APP_VERSION = Constants.expoConfig?.version ?? '—';
 const STORE_REVIEW_URL = Platform.select({
@@ -35,10 +26,12 @@ const STORE_REVIEW_URL = Platform.select({
 
 /** Links not filled in yet: hidden in release builds, visible (with a warning on tap) while developing. */
 const showLink = (url: string) => !!url || __DEV__;
-async function openLink(url: string) {
-  if (!url) { Alert.alert('Not set up yet', 'Add this link in src/appInfo.ts before release.'); return; }
-  try { await Linking.openURL(url); } catch { Alert.alert('Couldn’t open link', url); }
+async function openLink(url: string, t: Strings) {
+  if (!url) { Alert.alert('Not set up yet', 'Add this link in src/appInfo.ts before release.'); return; } // dev-only message
+  try { await Linking.openURL(url); } catch { Alert.alert(t.cantOpenLink, url); }
 }
+
+type SubPage = 'reminders' | 'language' | 'fonts';
 
 function Row({ label, onPress, first, danger, value }: { label: string; onPress?: () => void; first?: boolean; danger?: boolean; value?: string }) {
   const content = (
@@ -57,6 +50,9 @@ function Row({ label, onPress, first, danger, value }: { label: string; onPress?
 export function MeScreen({ journal, top }: { journal: Journal; top: number }) {
   const { width } = useWindowDimensions();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // Which page slides in from the right. Kept after closing so it stays visible while sliding out.
+  const [page, setPage] = useState<SubPage>('language');
+  const openPage = (next: SubPage) => { setPage(next); setSettingsOpen(true); };
   const [nameDraft, setNameDraft] = useState<string | null>(null);
   const [savingName, setSavingName] = useState(false);
   const [nameError, setNameError] = useState(false);
@@ -67,46 +63,46 @@ export function MeScreen({ journal, top }: { journal: Journal; top: number }) {
     Animated.timing(push, { toValue: settingsOpen ? 1 : 0, duration: T_MOVE, easing: easeOut, useNativeDriver: true }).start();
   }, [settingsOpen, push]);
 
-  const name = journal.name ?? 'You';
-  const copy = LANGUAGE_COPY[journal.language === 'system' ? deviceLocale() : journal.language];
-  const languageOptions: [QuestionLanguage, string][] = [['system', copy.system], ...LANGS];
+  const { t, locale } = journal;
+  const name = journal.name ?? t.you;
+  const languageOptions: [QuestionLanguage, string][] = [['system', t.followDevice], ...LANGS];
   const start = parseKey(journal.startKey);
   const translateX = push.interpolate({ inputRange: [0, 1], outputRange: [0, -width] });
   const canSaveName = !!nameDraft?.trim() && !savingName;
 
   const exportAnswers = async () => {
     const keys = [...journal.answers.keys()].sort();
-    if (keys.length === 0) { Alert.alert('Nothing to export yet', 'Your answers will appear here once you write some.'); return; }
+    if (keys.length === 0) { Alert.alert(t.nothingToExport, t.nothingToExportBody); return; }
     const body = keys.map(key => {
       const { m, d } = parseKey(key);
       return `${key}\nQ. ${journal.question(m, d)}\nA. ${journal.answers.get(key)}`;
     }).join('\n\n');
-    try { await Share.share({ title: 'My Beep answers', message: body }); } catch { /* user dismissed */ }
+    try { await Share.share({ title: t.exportTitle, message: body }); } catch { /* user dismissed */ }
   };
 
   const confirmDeleteAll = () => {
     Alert.alert(
-      'Delete all data?',
-      `This permanently removes ${journal.answers.size} answers, your bookmarks and settings from this device. It can’t be undone.`,
+      t.deleteTitle,
+      t.deleteBody(journal.answers.size),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: () => {
-          journal.deleteAllData().catch(() => Alert.alert('Couldn’t delete data', 'Please try again.'));
+        { text: t.cancel, style: 'cancel' },
+        { text: t.del, style: 'destructive', onPress: () => {
+          journal.deleteAllData().catch(() => Alert.alert(t.deleteFailed, t.tryAgain));
         } },
       ],
     );
   };
 
   const contactSupport = () => openLink(APP_INFO.supportEmail
-    ? `mailto:${APP_INFO.supportEmail}?subject=${encodeURIComponent(`Beep feedback (v${APP_VERSION}, ${Platform.OS})`)}`
-    : '');
+    ? `mailto:${APP_INFO.supportEmail}?subject=${encodeURIComponent(`Beep feedback (v${APP_VERSION}, ${Platform.OS}, ${locale})`)}`
+    : '', t);
 
   const aboutRows: { label: string; onPress?: () => void; value?: string }[] = [
-    ...(showLink(APP_INFO.supportEmail) ? [{ label: 'Send feedback', onPress: contactSupport }] : []),
-    ...(showLink(STORE_REVIEW_URL) ? [{ label: 'Rate Beep', onPress: () => openLink(STORE_REVIEW_URL) }] : []),
-    ...(showLink(APP_INFO.privacyUrl) ? [{ label: 'Privacy policy', onPress: () => openLink(APP_INFO.privacyUrl) }] : []),
-    ...(showLink(APP_INFO.termsUrl) ? [{ label: 'Terms of use', onPress: () => openLink(APP_INFO.termsUrl) }] : []),
-    { label: 'Version', value: APP_VERSION },
+    ...(showLink(APP_INFO.supportEmail) ? [{ label: t.sendFeedback, onPress: contactSupport }] : []),
+    ...(showLink(STORE_REVIEW_URL) ? [{ label: t.rate, onPress: () => openLink(STORE_REVIEW_URL, t) }] : []),
+    ...(showLink(APP_INFO.privacyUrl) ? [{ label: t.privacy, onPress: () => openLink(APP_INFO.privacyUrl, t) }] : []),
+    ...(showLink(APP_INFO.termsUrl) ? [{ label: t.terms, onPress: () => openLink(APP_INFO.termsUrl, t) }] : []),
+    { label: t.version, value: APP_VERSION },
   ];
 
   const showNameEditor = useCallback(() => nameInput.current?.focus(), []);
@@ -130,9 +126,9 @@ export function MeScreen({ journal, top }: { journal: Journal; top: number }) {
     <View style={s.root}>
       <Animated.View style={[s.track, { width: width * 2, transform: [{ translateX }] }]}>
         <ScrollView style={{ width }} contentContainerStyle={[s.pane, s.mainContent, { paddingTop: top }]} keyboardShouldPersistTaps="handled" importantForAccessibility={settingsOpen ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={settingsOpen}>
-          <View style={s.header}><Text accessibilityRole="header" style={s.h1}>Me</Text></View>
+          <View style={s.header}><Text accessibilityRole="header" style={s.h1}>{t.me}</Text></View>
           <Press
-            accessibilityLabel={`Edit display name, ${name}`}
+            accessibilityLabel={t.editNameA11y(name)}
             accessibilityState={{ expanded: nameDraft !== null }}
             onPress={() => {
               setNameError(false);
@@ -144,48 +140,62 @@ export function MeScreen({ journal, top }: { journal: Journal; top: number }) {
             <View style={s.avatar}><Text style={s.avatarText}>{Array.from(name)[0]?.toUpperCase()}</Text></View>
             <View style={s.profileDetails}>
               <Text style={s.name} numberOfLines={1}>{name}</Text>
-              <Text style={s.since}>Writing since {MONTHS[start.m]} {start.y}</Text>
+              <Text style={s.since}>{t.writingSince(monthYear(locale, start.y, start.m))}</Text>
             </View>
             <ChevronRight size={16} color={c.faint} />
           </Press>
           <View style={[s.card, s.list]}>
-            <View style={s.item}><Text style={[s.itemText, { color: c.faint }]}>Shop</Text><View style={s.soon}><Text style={s.soonText}>Soon</Text></View></View>
-            <Press pressScale={false} onPress={() => setSettingsOpen(true)} style={[s.item, s.itemBorder]}><Text style={s.itemText}>{copy.title}</Text><ChevronRight size={16} color={c.faint} /></Press>
-            <View style={[s.item, s.itemBorder]}><Text style={s.itemText}>Font licenses</Text><ChevronRight size={16} color={c.faint} /></View>
+            <Row first label={t.reminders} onPress={() => openPage('reminders')} />
+            <Row label={t.language} onPress={() => openPage('language')} />
+            <Row label={t.fontLicenses} onPress={() => openPage('fonts')} />
           </View>
 
-          <Text style={s.section}>About</Text>
+          <Text style={s.section}>{t.about}</Text>
           <View style={[s.card, s.list, s.listTight]}>
             {aboutRows.map((r, i) => <Row key={r.label} first={i === 0} {...r} />)}
           </View>
 
-          <Text style={s.section}>Your data</Text>
+          <Text style={s.section}>{t.yourData}</Text>
           <View style={[s.card, s.list, s.listTight]}>
-            <Row first label="Export my answers" onPress={exportAnswers} />
-            <Row danger label="Delete all data" onPress={confirmDeleteAll} />
+            <Row first label={t.exportAnswers} onPress={exportAnswers} />
+            <Row danger label={t.deleteAll} onPress={confirmDeleteAll} />
           </View>
-          <Text style={s.note}>Your journal is stored only on this device. Deleting the app also deletes it.</Text>
+          <Text style={s.note}>{t.localNote}</Text>
         </ScrollView>
 
-        <View style={[s.pane, { width, paddingTop: top }]} importantForAccessibility={settingsOpen ? 'auto' : 'no-hide-descendants'} accessibilityElementsHidden={!settingsOpen}>
+        <ScrollView style={{ width }} contentContainerStyle={[s.pane, s.mainContent, { paddingTop: top }]} importantForAccessibility={settingsOpen ? 'auto' : 'no-hide-descendants'} accessibilityElementsHidden={!settingsOpen}>
           <View style={s.navBar}>
-            <Press pressScale={false} accessibilityLabel="Back to Me" onPress={() => setSettingsOpen(false)} style={s.back}><ChevronLeft size={22} color={c.text} /><Text style={s.backText}>Me</Text></Press>
-            <Text accessibilityRole="header" style={s.navTitle}>{copy.title}</Text>
+            <Press pressScale={false} accessibilityLabel={t.me} onPress={() => setSettingsOpen(false)} style={s.back}><ChevronLeft size={22} color={c.text} /><Text style={s.backText}>{t.me}</Text></Press>
+            <Text accessibilityRole="header" numberOfLines={1} style={s.navTitle}>{{ reminders: t.reminders, language: t.language, fonts: t.fontLicenses }[page]}</Text>
             <View style={{ width: 56 }} />
           </View>
-          <Text style={s.section}>{copy.question}</Text>
-          <View style={[s.card, s.list]} accessibilityRole="radiogroup" accessibilityLabel={copy.question}>
-            {languageOptions.map(([id, label], i) => {
-              const on = journal.language === id;
-              return (
-                <Press key={id} pressScale={false} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => journal.setLanguage(id)} style={[s.lang, i > 0 && s.itemBorder]}>
-                  <Text style={s.itemText}>{label}</Text>
-                  <View style={{ opacity: on ? 1 : 0 }}><CheckMark /></View>
-                </Press>
-              );
-            })}
-          </View>
-        </View>
+          {page === 'reminders' ? (
+            <ReminderSettings journal={journal} visible={settingsOpen && page === 'reminders'} />
+          ) : page === 'language' ? (<>
+            <Text style={s.section}>{t.questionLanguage}</Text>
+            <View style={[s.card, s.list, s.listTight]} accessibilityRole="radiogroup" accessibilityLabel={t.questionLanguage}>
+              {languageOptions.map(([id, label], i) => {
+                const on = journal.language === id;
+                return (
+                  <Press key={id} pressScale={false} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => journal.setLanguage(id)} style={[s.lang, i > 0 && s.itemBorder]}>
+                    <Text style={s.itemText}>{label}</Text>
+                    <View style={{ opacity: on ? 1 : 0 }}><CheckMark /></View>
+                  </Press>
+                );
+              })}
+            </View>
+          </>) : (<>
+            <Text style={[s.note, s.fontsIntro]}>{t.fontsIntro}</Text>
+            <View style={[s.card, s.list, s.fontCard]}>
+              <Text style={s.fontName}>{t.systemFont}</Text>
+              <Text style={s.fontBody}>{t.systemFontBody}</Text>
+              <View style={s.fontDivider} />
+              <Text style={s.fontName}>{t.monoFont}</Text>
+              <Text style={s.fontBody}>{t.monoFontBody}</Text>
+            </View>
+            <Text style={s.note}>{t.fontsNotice}</Text>
+          </>)}
+        </ScrollView>
       </Animated.View>
       <Modal
         visible={nameDraft !== null}
@@ -196,27 +206,27 @@ export function MeScreen({ journal, top }: { journal: Journal; top: number }) {
       >
         <KeyboardAvoidingView style={s.nameOverlay} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           <Pressable
-            accessibilityLabel="Close name editor"
+            accessibilityLabel={t.closeNameEditor}
             disabled={savingName}
             onPress={closeNameEditor}
             style={StyleSheet.absoluteFill}
           />
           {nameDraft !== null && (
             <View accessibilityViewIsModal style={[s.card, s.nameEditor]}>
-              <Text accessibilityRole="header" style={s.nameTitle}>Edit display name</Text>
+              <Text accessibilityRole="header" style={s.nameTitle}>{t.editDisplayName}</Text>
               <TextInput
                 ref={nameInput}
-                accessibilityLabel="Display name"
+                accessibilityLabel={t.displayName}
                 value={nameDraft}
                 onChangeText={setNameDraft}
                 onSubmitEditing={saveName}
                 returnKeyType="done"
                 style={s.nameInput}
               />
-              {nameError && <Text accessibilityRole="alert" style={s.since}>Couldn’t save your name. Try again.</Text>}
+              {nameError && <Text accessibilityRole="alert" style={s.since}>{t.nameError}</Text>}
               <View style={s.nameActions}>
-                <Press disabled={savingName} onPress={closeNameEditor} style={s.nameAction}><Text style={s.itemText}>Cancel</Text></Press>
-                <Press disabled={!canSaveName} onPress={saveName} style={[s.nameAction, { backgroundColor: canSaveName ? c.ink : c.hair }]}><Text style={[s.itemText, { color: canSaveName ? c.white : c.faint }]}>{savingName ? 'Saving…' : 'Save'}</Text></Press>
+                <Press disabled={savingName} onPress={closeNameEditor} style={s.nameAction}><Text style={s.itemText}>{t.cancel}</Text></Press>
+                <Press disabled={!canSaveName} onPress={saveName} style={[s.nameAction, { backgroundColor: canSaveName ? c.ink : c.hair }]}><Text style={[s.itemText, { color: canSaveName ? c.white : c.faint }]}>{savingName ? t.saving : t.save}</Text></Press>
               </View>
             </View>
           )}
@@ -253,12 +263,15 @@ const s = StyleSheet.create({
   item: { height: 54, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   itemBorder: { borderTopWidth: 1, borderTopColor: c.hair },
   itemText: { fontSize: 16, color: c.text },
-  soon: { paddingVertical: 3, paddingHorizontal: 9, borderRadius: 10, backgroundColor: c.bg },
-  soonText: { fontSize: 12, fontWeight: '600', color: c.sub },
   navBar: { height: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   back: { minHeight: 44, paddingHorizontal: 4, flexDirection: 'row', alignItems: 'center', gap: 2 },
   backText: { fontSize: 17, color: c.text },
   navTitle: { fontSize: 17, fontWeight: '600', color: c.text },
   section: { marginTop: 18, marginHorizontal: 16, marginBottom: 8, fontSize: 13, color: c.sub },
+  fontsIntro: { marginTop: 18, marginBottom: 4, fontSize: 14, lineHeight: 20 },
+  fontCard: { paddingVertical: 16, paddingHorizontal: 18 },
+  fontName: { fontSize: 16, fontWeight: '600', color: c.text },
+  fontBody: { marginTop: 4, fontSize: 14, lineHeight: 20, color: c.sub },
+  fontDivider: { marginVertical: 14, height: 1, backgroundColor: c.hair },
   lang: { height: 46, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

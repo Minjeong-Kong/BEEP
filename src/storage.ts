@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { QuestionLanguage } from './questions';
 import { parseKey } from './dates';
 import { ANSWER_MAX } from './answerLimits';
+import { DEFAULT_REMINDERS, type ReminderSettings } from './reminders';
 
 const ANSWER_PREFIX = '@beep/user/daily-answer/v1/';
 const BOOKMARK_PREFIX = '@beep/user/bookmark/v1/';
@@ -66,4 +67,22 @@ export async function writeLanguage(language: QuestionLanguage) {
 export async function clearAllUserData() {
   const keys = (await AsyncStorage.getAllKeys()).filter(key => key.startsWith('@beep/user/'));
   if (keys.length) await AsyncStorage.multiRemove(keys);
+}
+
+const REMINDERS_KEY = '@beep/user/reminders/v1';
+
+export async function readReminders(): Promise<ReminderSettings> {
+  const raw = await AsyncStorage.getItem(REMINDERS_KEY);
+  if (!raw) return DEFAULT_REMINDERS;
+  const saved = JSON.parse(raw) as Partial<ReminderSettings>;
+  return {
+    ...DEFAULT_REMINDERS,
+    ...saved,
+    lunch: { ...DEFAULT_REMINDERS.lunch, ...saved.lunch },
+    evening: { ...DEFAULT_REMINDERS.evening, ...saved.evening },
+  };
+}
+
+export async function writeReminders(settings: ReminderSettings) {
+  await AsyncStorage.setItem(REMINDERS_KEY, JSON.stringify(settings));
 }

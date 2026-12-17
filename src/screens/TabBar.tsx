@@ -6,19 +6,20 @@ import { c } from '../theme';
 export type Tab = 'today' | 'diary' | 'me';
 export const TAB_BAR_HEIGHT = 48; // The bottom safe-area inset is added separately.
 
-const TABS: { key: Tab; label: string; Icon: typeof HomeIcon }[] = [
-  { key: 'today', label: 'Today', Icon: HomeIcon },
-  { key: 'diary', label: 'Diary', Icon: DiaryIcon },
-  { key: 'me', label: 'Me', Icon: MeIcon },
+const TABS: { key: Tab; Icon: typeof HomeIcon }[] = [
+  { key: 'today', Icon: HomeIcon },
+  { key: 'diary', Icon: DiaryIcon },
+  { key: 'me', Icon: MeIcon },
 ];
 
-function TabButton({ item, active, select, reducedMotion }: {
+function TabButton({ item, label, active, select, reducedMotion }: {
   item: typeof TABS[number];
+  label: string;
   active: boolean;
   select: (tab: Tab) => void;
   reducedMotion: boolean;
 }) {
-  const { key, label, Icon } = item;
+  const { key, Icon } = item;
   const [pop] = useState(() => new Animated.Value(0));
   const [pressCount, setPressCount] = useState(0);
 
@@ -57,7 +58,7 @@ function TabButton({ item, active, select, reducedMotion }: {
   );
 }
 
-export function TabBar({ tab, select, bottom }: { tab: Tab; select: (tab: Tab) => void; bottom: number }) {
+export function TabBar({ tab, select, bottom, labels }: { tab: Tab; select: (tab: Tab) => void; bottom: number; labels: Record<Tab, string> }) {
   const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
@@ -75,7 +76,7 @@ export function TabBar({ tab, select, bottom }: { tab: Tab; select: (tab: Tab) =
   return (
     <View accessibilityRole="tablist" style={[s.bar, { height: TAB_BAR_HEIGHT + bottom, paddingTop: bottom / 2, paddingBottom: bottom / 2 }]}>
       {TABS.map(item => (
-        <TabButton key={item.key} item={item} active={item.key === tab} select={select} reducedMotion={reducedMotion} />
+        <TabButton key={item.key} item={item} label={labels[item.key]} active={item.key === tab} select={select} reducedMotion={reducedMotion} />
       ))}
     </View>
   );

@@ -2,10 +2,12 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Animated, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { BookmarkIcon, ChevronDown, LockIcon } from '../svg/Icons';
 import { Press } from '../ui';
-import { c, cardShadow, easeOut, ease, MONTHS, MONTHS_SHORT, shadow } from '../theme';
+import { c, cardShadow, easeOut, ease, shadow } from '../theme';
+import { dateMedium, monthDayLong, monthLong, monthShort } from '../i18n';
 import { daysInMonth, existsInYear, monthDay, parseKey, toKey } from '../dates';
 import type { Journal } from '../useJournal';
-import { MonthWheelSheet } from './MonthWheel';
+import { WheelSheet } from './WheelSheet';
+import { FilterToggle } from './FilterToggle';
 
 const TILE_W = 58;
 const GAP = 8;
@@ -27,12 +29,25 @@ function nearest(list: MD[], m: number, d: number): MD {
 
 export function DiaryScreen({ journal, top, active }: { journal: Journal; top: number; active: boolean }) {
   const { width } = useWindowDimensions();
-  const { today, todayKey, answers, bookmarks } = journal;
+  const { today, todayKey, answers, bookmarks, t, locale } = journal;
   const [month, setMonth] = useState(today.m);
   const [day, setDay] = useState(today.d);
+  const monthName = monthLong(locale, month);
+  const monthNames = useMemo(() => Array.from({ length: 12 }, (_, i) => monthLong(locale, i)), [locale]);
   const [filter, setFilter] = useState<Filter>('all');
   const [pickerOpen, setPickerOpen] = useState(false);
   const bookmarked = filter === 'bookmarked';
+  const swapX = useRef(new Animated.Value(0)).current;
+  const swapOp = useRef(new Animated.Value(1)).current;
+  const firstFilter = useRef(true);
+  useEffect(() => {
+    if (firstFilter.current) { firstFilter.current = false; return; }
+    swapX.setValue(bookmarked ? 40 : -40); swapOp.setValue(0);
+    Animated.parallel([
+      Animated.timing(swapX, { toValue: 0, duration: 380, easing: easeOut, useNativeDriver: true }),
+      Animated.timing(swapOp, { toValue: 1, duration: 260, easing: ease, useNativeDriver: true }),
+    ]).start();
+  }, [bookmarked]); // eslint-disable-line react-hooks/exhaustive-deps
   const strip = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const detX = useRef(new Animated.Value(0)).current;
   const detOp = useRef(new Animated.Value(1)).current;
@@ -91,13 +106,13 @@ export function DiaryScreen({ journal, top, active }: { journal: Journal; top: n
     const answer = exists ? answers.get(key) : undefined;
     if (key > todayKey) {
       return y > today.y
-        ? { kind: 'locked', y, body: `Opens ${MONTHS_SHORT[month]} ${day}, ${y}` }
-        : { kind: 'empty', y, body: 'Coming up' };
+        ? { kind: 'locked', y, body: t.opens(dateMedium(locale, y, month, day)) }
+        : { kind: 'empty', y, body: t.comingUp };
     }
     return answer
-      ? { kind: 'text', y, body: answer, tag: key === todayKey ? 'Today' : '' }
-      : { kind: 'empty', y, body: 'Not written' };
-  }), [years.join(), month, day, answers, todayKey, today.y]); // eslint-disable-line react-hooks/exhaustive-deps
+      ? { kind: 'text', y, body: answer, tag: key === todayKey ? t.todayTag : '' }
+      : { kind: 'empty', y, body: t.notWritten };
+  }), [years.join(), month, day, answers, todayKey, today.y, t, locale]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const offsets = useMemo(() => days.map((_, i) => Math.max(0, STRIP_PAD + i * (TILE_W + GAP) - (width - TILE_W) / 2)), [days, width]);
   const emptyBookmarks = bookmarked && days.length === 0;
@@ -107,38 +122,33 @@ export function DiaryScreen({ journal, top, active }: { journal: Journal; top: n
       <View style={s.header}>
         {bookmarked ? (
           <View style={s.titleRow}>
-            <Text accessibilityRole="header" accessibilityLiveRegion="polite" numberOfLines={1} style={s.h1}>Bookmarks</Text>
+            <Text accessibilityRole="header" accessibilityLiveRegion="polite" numberOfLines={1} style={s.h1}>{t.bookmarks}</Text>
           </View>
         ) : (
           // The month title itself opens the month picker.
           <Press
-            accessibilityLabel={`${MONTHS[month]}, choose month`}
+            accessibilityLabel={t.chooseMonthA11y(monthName)}
             accessibilityState={{ expanded: pickerOpen }}
             hitSlop={8}
             onPress={() => setPickerOpen(true)}
             style={s.titleRow}
           >
-            <Text accessibilityLiveRegion="polite" numberOfLines={1} style={s.h1}>{MONTHS[month]}</Text>
+            <Text accessibilityLiveRegion="polite" numberOfLines={1} style={s.h1}>{monthName}</Text>
             <View style={[s.caret, pickerOpen && { transform: [{ rotate: '180deg' }] }]}>
               <ChevronDown size={18} color={c.muted} />
             </View>
           </Press>
         )}
-        <View style={s.segment} accessibilityRole="radiogroup" accessibilityLabel="Show">
-          <Press pressScale={false} accessibilityRole="radio" accessibilityState={{ checked: !bookmarked }} onPress={() => setFilter('all')} style={[s.segBtn, !bookmarked && s.segOn]}>
-            <Text style={[s.segText, { color: bookmarked ? c.sub : c.white }]}>All</Text>
-          </Press>
-          <Press pressScale={false} accessibilityRole="radio" accessibilityLabel="Bookmarked" accessibilityState={{ checked: bookmarked }} onPress={() => setFilter('bookmarked')} style={[s.segBtn, bookmarked && s.segOn]}>
-            <BookmarkIcon size={16} filled={bookmarked} color={bookmarked ? c.white : c.sub} />
-          </Press>
-        </View>
+        <FilterToggle value={filter} onChange={setFilter} labels={{ group: t.show, all: t.all, bookmarked: t.bookmarked }} />
       </View>
 
+      {/* Strip + detail slide in from the side of the option that was picked. */}
+      <Animated.View style={{ flex: 1, opacity: swapOp, transform: [{ translateX: swapX }] }}>
       {emptyBookmarks ? (
         <View style={s.emptyState}>
           <BookmarkIcon size={28} filled={false} color={c.faint} />
-          <Text style={s.emptyTitle}>No bookmarks yet</Text>
-          <Text style={s.emptyHint}>Tap the bookmark on a question to keep it here.</Text>
+          <Text style={s.emptyTitle}>{t.noBookmarks}</Text>
+          <Text style={s.emptyHint}>{t.noBookmarksHint}</Text>
         </View>
       ) : (<>
 
@@ -148,7 +158,7 @@ export function DiaryScreen({ journal, top, active }: { journal: Journal; top: n
         showsHorizontalScrollIndicator={false}
         snapToOffsets={offsets}
         decelerationRate="fast"
-        accessibilityLabel={bookmarked ? 'Bookmarked days' : `Days of ${MONTHS[month]}`}
+        accessibilityLabel={bookmarked ? t.bookmarkedDaysA11y : t.daysOfA11y(monthName)}
         style={s.strip}
         contentContainerStyle={s.stripContent}
       >
@@ -161,11 +171,11 @@ export function DiaryScreen({ journal, top, active }: { journal: Journal; top: n
               pressScale={false}
               accessibilityRole="button"
               accessibilityState={{ selected: sel }}
-              accessibilityLabel={`${MONTHS[m]} ${d}${written ? ', written' : ''}${td ? ', today' : ''}`}
+              accessibilityLabel={`${monthDayLong(locale, m, d)}${written ? t.writtenA11y : ''}${td ? t.todayA11y : ''}`}
               onPress={() => { if (!sel) selectDay(m, d, i > selIndex ? 1 : -1); }}
               style={[s.tile, sel ? s.tileSel : s.tileIdle, td && !sel && s.tileToday]}
             >
-              <Text style={[s.tileMon, { color: sel ? c.white : fut ? c.future : c.ink }]}>{MONTHS_SHORT[m]}</Text>
+              <Text style={[s.tileMon, { color: sel ? c.white : fut ? c.future : c.ink }]}>{monthShort(locale, m)}</Text>
               <Text style={[s.tileNum, { color: sel ? c.white : fut ? c.future : c.ink }]}>{d}</Text>
             </Press>
           );
@@ -178,7 +188,7 @@ export function DiaryScreen({ journal, top, active }: { journal: Journal; top: n
         showsVerticalScrollIndicator={false}
       >
         <View style={s.dayHead}>
-          <Text style={s.dayTitle}>{MONTHS[month]} {day}</Text>
+          <Text style={s.dayTitle}>{monthDayLong(locale, month, day)}</Text>
           <Text style={s.h2}>{journal.question(month, day)}</Text>
         </View>
         {rows.map(r => {
@@ -202,22 +212,27 @@ export function DiaryScreen({ journal, top, active }: { journal: Journal; top: n
         })}
       </Animated.ScrollView>
       </>)}
+      </Animated.View>
 
-      <MonthWheelSheet visible={pickerOpen} value={month} current={today.m} onClose={() => setPickerOpen(false)} onPick={pickMonth} />
+      <WheelSheet
+        visible={pickerOpen}
+        title={t.chooseMonth}
+        doneLabel={t.done}
+        closeLabel={t.closeMonthPicker}
+        columns={[{ items: monthNames, value: month, marked: today.m }]}
+        onClose={() => setPickerOpen(false)}
+        onDone={([m]) => pickMonth(m)}
+      />
     </View>
   );
 }
 
 const s = StyleSheet.create({
   root: { flex: 1, overflow: 'hidden' },
-  header: { paddingTop: 8, paddingRight: 16, paddingLeft: 20, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
+  header: { paddingTop: 10, paddingRight: 16, paddingLeft: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   titleRow: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  h1: { flexShrink: 1, marginTop: 2, fontSize: 34, lineHeight: 41, fontWeight: '700', letterSpacing: -0.68, color: c.text },
-  caret: { marginTop: 6 },
-  segment: { marginBottom: 3, padding: 3, borderRadius: 19, backgroundColor: c.white, flexDirection: 'row', ...shadow(c.ink, 0.08, 2, 1, 1) },
-  segBtn: { height: 30, minWidth: 44, paddingHorizontal: 12, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
-  segOn: { backgroundColor: c.ink },
-  segText: { fontSize: 14, fontWeight: '600' },
+  h1: { flexShrink: 1, fontSize: 34, lineHeight: 41, fontWeight: '700', letterSpacing: -0.68, color: c.text },
+  caret: { marginTop: 4 },
   emptyState: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 32, paddingBottom: 60 },
   emptyTitle: { marginTop: 4, fontSize: 17, fontWeight: '700', color: c.text },
   emptyHint: { fontSize: 14, lineHeight: 20, color: c.sub, textAlign: 'center' },
