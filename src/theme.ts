@@ -18,6 +18,7 @@ export const c = {
   lcd: '#DCE3D5',
   lcdLine: '#B8C2B0',
   white: '#FFFFFF',
+  danger: '#C2413B', // destructive actions
 } as const;
 
 export const font = Platform.select({ ios: 'System', default: undefined });

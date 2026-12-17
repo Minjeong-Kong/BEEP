@@ -61,3 +61,9 @@ export async function readLanguage(): Promise<QuestionLanguage> {
 export async function writeLanguage(language: QuestionLanguage) {
   await AsyncStorage.setItem(LANGUAGE_KEY, language);
 }
+
+/** Removes everything Beep stored on this device (answers, bookmarks, name, settings). */
+export async function clearAllUserData() {
+  const keys = (await AsyncStorage.getAllKeys()).filter(key => key.startsWith('@beep/user/'));
+  if (keys.length) await AsyncStorage.multiRemove(keys);
+}

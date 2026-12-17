@@ -32,6 +32,9 @@ export const MeIcon = ({ size = 26, color = c.white, filled = false }: TabIconPr
 export const ChevronUp = ({ size = 16, color = c.white }: P) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none"><Path d="M6 15l6-6 6 6" stroke={color} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></Svg>
 );
+export const ChevronDown = ({ size = 18, color = c.ink }: P) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none"><Path d="m6 9 6 6 6-6" stroke={color} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></Svg>
+);
 export const ChevronLeft = ({ size = 18, color = c.ink }: P) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none"><Path d="m15 5-7 7 7 7" stroke={color} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></Svg>
 );
@@ -50,6 +53,6 @@ export const LockIcon = ({ size = 12, color = c.muted }: P) => (
 export const CheckMark = ({ size = 18, color = c.ink }: P) => (
   <Svg width={size} height={size} viewBox="0 0 24 24"><Path d="m5 12 5 5 9-10" fill="none" stroke={color} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></Svg>
 );
-export const BookmarkIcon = ({ size = 24, filled }: P & { filled: boolean }) => (
-  <Svg width={size} height={size} viewBox="0 0 24 24"><Path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.5-7 4.5v-16a1 1 0 0 1 1-1Z" fill={filled ? c.ink : 'none'} stroke={c.ink} strokeWidth={1.9} strokeLinejoin="round" /></Svg>
+export const BookmarkIcon = ({ size = 24, color = c.ink, filled }: P & { filled: boolean }) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24"><Path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.5-7 4.5v-16a1 1 0 0 1 1-1Z" fill={filled ? color : 'none'} stroke={color} strokeWidth={1.9} strokeLinejoin="round" /></Svg>
 );

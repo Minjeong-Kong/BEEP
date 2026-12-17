@@ -19,6 +19,7 @@ export type Journal = {
   saveName: (name: string) => Promise<void>;
   toggleBookmark: (monthDay: string) => void;
   setLanguage: (language: QuestionLanguage) => void;
+  deleteAllData: () => Promise<void>;
 };
 
 function sameDay(a: Ymd, b: Ymd) { return a.y === b.y && a.m === b.m && a.d === b.d; }
@@ -99,13 +100,20 @@ export function useJournal(): Journal {
     void store.writeLanguage(value).catch(() => {});
   }, []);
 
+  const deleteAllData = useCallback(async () => {
+    await store.clearAllUserData();
+    const now = localToday();
+    const start = await store.readOrCreateStart(toKey(now.y, now.m, now.d));
+    setStartKey(start); setAnswers(new Map()); setBookmarks(new Set()); setName(null); setLanguageState('system');
+  }, []);
+
   return useMemo(() => {
     const start = startKey ?? todayKey;
     return {
       ready: startKey !== null && questions !== null,
       today, todayKey, startKey: start,
       dayNumber: Math.max(0, daysBetween(start, todayKey)) + 1,
-      name, answers, bookmarks, language, question, saveAnswer, saveName, toggleBookmark, setLanguage,
+      name, answers, bookmarks, language, question, saveAnswer, saveName, toggleBookmark, setLanguage, deleteAllData,
     };
-  }, [startKey, todayKey, today, questions, name, answers, bookmarks, language, question, saveAnswer, saveName, toggleBookmark, setLanguage]);
+  }, [startKey, todayKey, today, questions, name, answers, bookmarks, language, question, saveAnswer, saveName, toggleBookmark, setLanguage, deleteAllData]);
 }

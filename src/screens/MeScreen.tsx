@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
-import { AnswerCounter } from '../svg/AnswerCounter';
+import { Alert, Animated, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import Constants from 'expo-constants';
+import { APP_INFO } from '../appInfo';
 import { CheckMark, ChevronLeft, ChevronRight } from '../svg/Icons';
 import { Press } from '../ui';
 import { c, cardShadow, easeOut, MONTHS, T_MOVE } from '../theme';
@@ -25,7 +26,35 @@ const LANGUAGE_COPY: Record<QuestionLocale, { title: string; question: string; s
   fr: { title: 'Langue', question: 'Langue des questions', system: 'Utiliser la langue de l’appareil' },
 };
 
-export function MeScreen({ journal, top, active }: { journal: Journal; top: number; active: boolean }) {
+const APP_VERSION = Constants.expoConfig?.version ?? '—';
+const STORE_REVIEW_URL = Platform.select({
+  ios: APP_INFO.iosAppId ? `itms-apps://apps.apple.com/app/id${APP_INFO.iosAppId}?action=write-review` : '',
+  android: APP_INFO.androidPackage ? `market://details?id=${APP_INFO.androidPackage}` : '',
+  default: '',
+});
+
+/** Links not filled in yet: hidden in release builds, visible (with a warning on tap) while developing. */
+const showLink = (url: string) => !!url || __DEV__;
+async function openLink(url: string) {
+  if (!url) { Alert.alert('Not set up yet', 'Add this link in src/appInfo.ts before release.'); return; }
+  try { await Linking.openURL(url); } catch { Alert.alert('Couldn’t open link', url); }
+}
+
+function Row({ label, onPress, first, danger, value }: { label: string; onPress?: () => void; first?: boolean; danger?: boolean; value?: string }) {
+  const content = (
+    <>
+      <Text style={[s.itemText, danger && { color: c.danger }]}>{label}</Text>
+      {value !== undefined
+        ? <Text style={s.value}>{value}</Text>
+        : <ChevronRight size={16} color={c.faint} />}
+    </>
+  );
+  return onPress
+    ? <Press pressScale={false} accessibilityRole="button" onPress={onPress} style={[s.item, !first && s.itemBorder]}>{content}</Press>
+    : <View style={[s.item, !first && s.itemBorder]}>{content}</View>;
+}
+
+export function MeScreen({ journal, top }: { journal: Journal; top: number }) {
   const { width } = useWindowDimensions();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [nameDraft, setNameDraft] = useState<string | null>(null);
@@ -44,6 +73,41 @@ export function MeScreen({ journal, top, active }: { journal: Journal; top: numb
   const start = parseKey(journal.startKey);
   const translateX = push.interpolate({ inputRange: [0, 1], outputRange: [0, -width] });
   const canSaveName = !!nameDraft?.trim() && !savingName;
+
+  const exportAnswers = async () => {
+    const keys = [...journal.answers.keys()].sort();
+    if (keys.length === 0) { Alert.alert('Nothing to export yet', 'Your answers will appear here once you write some.'); return; }
+    const body = keys.map(key => {
+      const { m, d } = parseKey(key);
+      return `${key}\nQ. ${journal.question(m, d)}\nA. ${journal.answers.get(key)}`;
+    }).join('\n\n');
+    try { await Share.share({ title: 'My Beep answers', message: body }); } catch { /* user dismissed */ }
+  };
+
+  const confirmDeleteAll = () => {
+    Alert.alert(
+      'Delete all data?',
+      `This permanently removes ${journal.answers.size} answers, your bookmarks and settings from this device. It can’t be undone.`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Delete', style: 'destructive', onPress: () => {
+          journal.deleteAllData().catch(() => Alert.alert('Couldn’t delete data', 'Please try again.'));
+        } },
+      ],
+    );
+  };
+
+  const contactSupport = () => openLink(APP_INFO.supportEmail
+    ? `mailto:${APP_INFO.supportEmail}?subject=${encodeURIComponent(`Beep feedback (v${APP_VERSION}, ${Platform.OS})`)}`
+    : '');
+
+  const aboutRows: { label: string; onPress?: () => void; value?: string }[] = [
+    ...(showLink(APP_INFO.supportEmail) ? [{ label: 'Send feedback', onPress: contactSupport }] : []),
+    ...(showLink(STORE_REVIEW_URL) ? [{ label: 'Rate Beep', onPress: () => openLink(STORE_REVIEW_URL) }] : []),
+    ...(showLink(APP_INFO.privacyUrl) ? [{ label: 'Privacy policy', onPress: () => openLink(APP_INFO.privacyUrl) }] : []),
+    ...(showLink(APP_INFO.termsUrl) ? [{ label: 'Terms of use', onPress: () => openLink(APP_INFO.termsUrl) }] : []),
+    { label: 'Version', value: APP_VERSION },
+  ];
 
   const showNameEditor = useCallback(() => nameInput.current?.focus(), []);
   const closeNameEditor = () => setNameDraft(null);
@@ -89,9 +153,18 @@ export function MeScreen({ journal, top, active }: { journal: Journal; top: numb
             <Press pressScale={false} onPress={() => setSettingsOpen(true)} style={[s.item, s.itemBorder]}><Text style={s.itemText}>{copy.title}</Text><ChevronRight size={16} color={c.faint} /></Press>
             <View style={[s.item, s.itemBorder]}><Text style={s.itemText}>Font licenses</Text><ChevronRight size={16} color={c.faint} /></View>
           </View>
-          <View style={s.counter}>
-            <AnswerCounter count={journal.answers.size} width={Math.min(360, Math.max(0, width - 32))} active={active && !settingsOpen} />
+
+          <Text style={s.section}>About</Text>
+          <View style={[s.card, s.list, s.listTight]}>
+            {aboutRows.map((r, i) => <Row key={r.label} first={i === 0} {...r} />)}
           </View>
+
+          <Text style={s.section}>Your data</Text>
+          <View style={[s.card, s.list, s.listTight]}>
+            <Row first label="Export my answers" onPress={exportAnswers} />
+            <Row danger label="Delete all data" onPress={confirmDeleteAll} />
+          </View>
+          <Text style={s.note}>Your journal is stored only on this device. Deleting the app also deletes it.</Text>
         </ScrollView>
 
         <View style={[s.pane, { width, paddingTop: top }]} importantForAccessibility={settingsOpen ? 'auto' : 'no-hide-descendants'} accessibilityElementsHidden={!settingsOpen}>
@@ -157,8 +230,7 @@ const s = StyleSheet.create({
   root: { flex: 1, overflow: 'hidden' },
   track: { flex: 1, flexDirection: 'row' },
   pane: { paddingHorizontal: 16 },
-  mainContent: { flexGrow: 1 },
-  counter: { marginTop: 'auto', paddingTop: 12, alignItems: 'center' },
+  mainContent: { flexGrow: 1, paddingBottom: 24 },
   header: { paddingTop: 8, paddingHorizontal: 4 },
   h1: { fontSize: 34, lineHeight: 41, fontWeight: '700', letterSpacing: -0.68, color: c.text },
   card: { backgroundColor: c.card, borderRadius: 22, ...cardShadow },
@@ -175,6 +247,9 @@ const s = StyleSheet.create({
   nameActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8 },
   nameAction: { minHeight: 44, borderRadius: 22, justifyContent: 'center', paddingHorizontal: 18 },
   list: { marginTop: 12, overflow: 'hidden' },
+  listTight: { marginTop: 0 },
+  value: { fontSize: 16, color: c.sub, fontVariant: ['tabular-nums'] },
+  note: { marginTop: 8, marginHorizontal: 16, fontSize: 12, lineHeight: 16, color: c.sub },
   item: { height: 54, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   itemBorder: { borderTopWidth: 1, borderTopColor: c.hair },
   itemText: { fontSize: 16, color: c.text },

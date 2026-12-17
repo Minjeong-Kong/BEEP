@@ -58,7 +58,7 @@ function Beep() {
       <StatusBar style="dark" />
       <Pane visible={tab === 'today'} bottom={contentBottom}><TodayScreen journal={journal} top={top} openQA={openQA} onHeaderLayout={setTodayHeaderBottom} /></Pane>
       <Pane visible={tab === 'diary'} bottom={contentBottom}><DiaryScreen journal={journal} top={top} active={tab === 'diary'} /></Pane>
-      <Pane visible={tab === 'me'} bottom={contentBottom}><MeScreen journal={journal} top={top} active={tab === 'me'} /></Pane>
+      <Pane visible={tab === 'me'} bottom={contentBottom}><MeScreen journal={journal} top={top} /></Pane>
       <TabBar tab={tab} bottom={barBottom} select={next => { setTab(next); setSheet({ open: false }); }} />
       <QuestionSheet journal={journal} state={sheet} setState={setSheet} height={sheetHeight} bottom={sheetBottom} />
     </View>
