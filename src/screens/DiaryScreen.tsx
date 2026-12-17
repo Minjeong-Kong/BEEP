@@ -7,6 +7,7 @@ import { dateMedium, monthDayLong, monthLong, monthShort } from '../i18n';
 import { daysInMonth, existsInYear, monthDay, parseKey, toKey } from '../dates';
 import type { Journal } from '../useJournal';
 import { WheelSheet } from './WheelSheet';
+import { FilterToggle } from './FilterToggle';
 
 const TILE_W = 58;
 const GAP = 8;
@@ -36,6 +37,17 @@ export function DiaryScreen({ journal, top, active }: { journal: Journal; top: n
   const [filter, setFilter] = useState<Filter>('all');
   const [pickerOpen, setPickerOpen] = useState(false);
   const bookmarked = filter === 'bookmarked';
+  const swapX = useRef(new Animated.Value(0)).current;
+  const swapOp = useRef(new Animated.Value(1)).current;
+  const firstFilter = useRef(true);
+  useEffect(() => {
+    if (firstFilter.current) { firstFilter.current = false; return; }
+    swapX.setValue(bookmarked ? 40 : -40); swapOp.setValue(0);
+    Animated.parallel([
+      Animated.timing(swapX, { toValue: 0, duration: 380, easing: easeOut, useNativeDriver: true }),
+      Animated.timing(swapOp, { toValue: 1, duration: 260, easing: ease, useNativeDriver: true }),
+    ]).start();
+  }, [bookmarked]); // eslint-disable-line react-hooks/exhaustive-deps
   const strip = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const detX = useRef(new Animated.Value(0)).current;
   const detOp = useRef(new Animated.Value(1)).current;
@@ -127,16 +139,11 @@ export function DiaryScreen({ journal, top, active }: { journal: Journal; top: n
             </View>
           </Press>
         )}
-        <View style={s.segment} accessibilityRole="radiogroup" accessibilityLabel={t.show}>
-          <Press pressScale={false} accessibilityRole="radio" accessibilityState={{ checked: !bookmarked }} onPress={() => setFilter('all')} style={[s.segBtn, !bookmarked && s.segOn]}>
-            <Text style={[s.segText, { color: bookmarked ? c.sub : c.white }]}>{t.all}</Text>
-          </Press>
-          <Press pressScale={false} accessibilityRole="radio" accessibilityLabel={t.bookmarked} accessibilityState={{ checked: bookmarked }} onPress={() => setFilter('bookmarked')} style={[s.segBtn, bookmarked && s.segOn]}>
-            <BookmarkIcon size={16} filled={bookmarked} color={bookmarked ? c.white : c.sub} />
-          </Press>
-        </View>
+        <FilterToggle value={filter} onChange={setFilter} labels={{ group: t.show, all: t.all, bookmarked: t.bookmarked }} />
       </View>
 
+      {/* Strip + detail slide in from the side of the option that was picked. */}
+      <Animated.View style={{ flex: 1, opacity: swapOp, transform: [{ translateX: swapX }] }}>
       {emptyBookmarks ? (
         <View style={s.emptyState}>
           <BookmarkIcon size={28} filled={false} color={c.faint} />
@@ -205,6 +212,7 @@ export function DiaryScreen({ journal, top, active }: { journal: Journal; top: n
         })}
       </Animated.ScrollView>
       </>)}
+      </Animated.View>
 
       <WheelSheet
         visible={pickerOpen}
@@ -221,14 +229,10 @@ export function DiaryScreen({ journal, top, active }: { journal: Journal; top: n
 
 const s = StyleSheet.create({
   root: { flex: 1, overflow: 'hidden' },
-  header: { paddingTop: 8, paddingRight: 16, paddingLeft: 20, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
+  header: { paddingTop: 10, paddingRight: 16, paddingLeft: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   titleRow: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  h1: { flexShrink: 1, marginTop: 2, fontSize: 34, lineHeight: 41, fontWeight: '700', letterSpacing: -0.68, color: c.text },
-  caret: { marginTop: 6 },
-  segment: { marginBottom: 3, padding: 3, borderRadius: 19, backgroundColor: c.white, flexDirection: 'row', ...shadow(c.ink, 0.08, 2, 1, 1) },
-  segBtn: { height: 30, minWidth: 44, paddingHorizontal: 12, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
-  segOn: { backgroundColor: c.ink },
-  segText: { fontSize: 14, fontWeight: '600' },
+  h1: { flexShrink: 1, fontSize: 34, lineHeight: 41, fontWeight: '700', letterSpacing: -0.68, color: c.text },
+  caret: { marginTop: 4 },
   emptyState: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 32, paddingBottom: 60 },
   emptyTitle: { marginTop: 4, fontSize: 17, fontWeight: '700', color: c.text },
   emptyHint: { fontSize: 14, lineHeight: 20, color: c.sub, textAlign: 'center' },
