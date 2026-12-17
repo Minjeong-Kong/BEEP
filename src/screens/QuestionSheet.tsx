@@ -2,21 +2,23 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Keyboard, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { BookmarkIcon, CheckBadge, CloseIcon } from '../svg/Icons';
 import { Press } from '../ui';
-import { c, cardShadow, ease, easeOut, MONTHS, shadow, T_FADE, T_MOVE } from '../theme';
+import { c, cardShadow, ease, easeOut, shadow, T_FADE, T_MOVE } from '../theme';
+import { monthDayLong } from '../i18n';
 import { ANSWER_MAX } from '../answerLimits';
 import { monthDay } from '../dates';
 import type { Journal } from '../useJournal';
 
 export type SheetState = { open: boolean; editing: boolean | null; draft: string };
 
-export function QuestionSheet({ journal, state, setState, height, bottom }: {
+export function QuestionSheet({ journal, state, setState, height, bottom, onSaved }: {
   journal: Journal;
   state: SheetState;
   setState: (next: Partial<SheetState>) => void;
   height: number;
   bottom: number;
+  onSaved?: () => void;
 }) {
-  const { today, todayKey } = journal;
+  const { today, todayKey, t, locale } = journal;
   const answer = journal.answers.get(todayKey) ?? '';
   const done = answer.length > 0;
   const md = monthDay(today.m, today.d);
@@ -39,12 +41,12 @@ export function QuestionSheet({ journal, state, setState, height, bottom }: {
   };
   const save = async () => {
     if (!changed) return;
-    try { await journal.saveAnswer(todayKey, state.draft); setState({ editing: null }); } catch { /* keep the draft on failure */ }
+    try { await journal.saveAnswer(todayKey, state.draft); setState({ editing: null }); onSaved?.(); } catch { /* keep the draft on failure */ }
   };
   const translateY = slide.interpolate({ inputRange: [0, 1], outputRange: [height * 1.05, 0] });
   const bookmarkButton = (
     <Press
-      accessibilityLabel={marked ? 'Remove bookmark' : 'Bookmark this question'}
+      accessibilityLabel={marked ? t.removeBookmark : t.bookmarkQuestion}
       accessibilityState={{ selected: marked }}
       onPress={() => journal.toggleBookmark(md)}
       style={s.mark}
@@ -56,19 +58,19 @@ export function QuestionSheet({ journal, state, setState, height, bottom }: {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents={state.open ? 'auto' : 'none'}>
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(20,20,30,0.32)', opacity: scrim }]}>
-        <Pressable accessibilityLabel="Close" style={StyleSheet.absoluteFill} onPress={close} />
+        <Pressable accessibilityLabel={t.close} style={StyleSheet.absoluteFill} onPress={close} />
       </Animated.View>
       <Animated.View
         accessibilityViewIsModal
-        accessibilityLabel="Today's question"
+        accessibilityLabel={t.todaysQuestion}
         style={[s.sheet, { height, paddingBottom: bottom, transform: [{ translateY }] }]}
       >
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           <Pressable style={{ flex: 1 }} onPress={() => Keyboard.dismiss()}>
           <View style={s.grabber} />
           <View style={s.topRow}>
-            <Text style={s.date}>{MONTHS[today.m]} {today.d}</Text>
-            <Press pressScale={false} accessibilityLabel="Close" onPress={close} style={s.close}><CloseIcon /></Press>
+            <Text style={s.date}>{monthDayLong(locale, today.m, today.d)}</Text>
+            <Press pressScale={false} accessibilityLabel={t.close} onPress={close} style={s.close}><CloseIcon /></Press>
           </View>
           <View style={s.titleRow}>
             <Text accessibilityRole="header" style={s.h1}>{journal.question(today.m, today.d)}</Text>
@@ -77,12 +79,12 @@ export function QuestionSheet({ journal, state, setState, height, bottom }: {
             {editing ? (
               <>
                 <TextInput
-                  accessibilityLabel="Your answer"
+                  accessibilityLabel={t.yourAnswer}
                   value={state.draft}
                   onChangeText={text => setState({ draft: text.slice(0, ANSWER_MAX) })}
                   maxLength={ANSWER_MAX}
                   multiline
-                  placeholder="Write your answer here"
+                  placeholder={t.answerPlaceholder}
                   placeholderTextColor={c.faint}
                   textAlignVertical="top"
                   style={s.input}
@@ -91,7 +93,7 @@ export function QuestionSheet({ journal, state, setState, height, bottom }: {
                   <Text style={[s.counter, { color: state.draft.length >= ANSWER_MAX - 20 ? c.text : c.muted }]}>{state.draft.length} / {ANSWER_MAX}</Text>
                   <View style={s.actions}>
                     {done && state.editing === true && (
-                      <Press pressScale={false} onPress={() => setState({ editing: null, draft: '' })} style={s.cancel}><Text style={s.cancelText}>Cancel</Text></Press>
+                      <Press pressScale={false} onPress={() => setState({ editing: null, draft: '' })} style={s.cancel}><Text style={s.cancelText}>{t.cancel}</Text></Press>
                     )}
                     {bookmarkButton}
                     <Press
@@ -100,7 +102,7 @@ export function QuestionSheet({ journal, state, setState, height, bottom }: {
                       onPress={save}
                       style={[s.save, { backgroundColor: changed ? c.ink : c.hair }]}
                     >
-                      <Text style={[s.saveText, { color: changed ? c.white : c.faint }]}>Save</Text>
+                      <Text style={[s.saveText, { color: changed ? c.white : c.faint }]}>{t.save}</Text>
                     </Press>
                   </View>
                 </View>
@@ -109,10 +111,10 @@ export function QuestionSheet({ journal, state, setState, height, bottom }: {
               <>
                 <Text style={s.answer}>{answer}</Text>
                 <View style={s.foot}>
-                  <View style={s.savedRow}><CheckBadge /><Text style={s.savedText}>Saved for {today.y}</Text></View>
+                  <View style={s.savedRow}><CheckBadge /><Text style={s.savedText}>{t.savedFor(today.y)}</Text></View>
                   <View style={s.actions}>
                     {bookmarkButton}
-                    <Press onPress={() => setState({ editing: true, draft: answer })} style={s.edit}><Text style={s.editText}>Edit</Text></Press>
+                    <Press onPress={() => setState({ editing: true, draft: answer })} style={s.edit}><Text style={s.editText}>{t.edit}</Text></Press>
                   </View>
                 </View>
               </>

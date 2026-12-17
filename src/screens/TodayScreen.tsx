@@ -16,7 +16,7 @@ export function TodayScreen({ journal, top, openQA, onHeaderLayout }: {
   openQA: () => void;
   onHeaderLayout: (bottom: number) => void;
 }) {
-  const { today, todayKey, dayNumber } = journal;
+  const { today, todayKey, dayNumber, t } = journal;
   const { width } = useWindowDimensions();
   const stageWidth = width;
   const WRIST_SOURCE_ANCHOR_X = 1074 / 2148;
@@ -73,7 +73,7 @@ export function TodayScreen({ journal, top, openQA, onHeaderLayout }: {
         onLayout={({ nativeEvent: { layout } }) => onHeaderLayout(layout.y + layout.height)}
       >
         <BeepLogo />
-        <Text accessibilityLabel={`Journaling day ${day}`} style={s.day}>Day {day}</Text>
+        <Text accessibilityLabel={t.dayA11y(day)} style={s.day}>{t.dayN(day)}</Text>
       </View>
       <View style={s.center}>
         <View {...pan.panHandlers} style={{ width: stageWidth, height: wristHeight }}>
@@ -104,12 +104,12 @@ export function TodayScreen({ journal, top, openQA, onHeaderLayout }: {
         </View>
         {answered ? (
           <View style={s.savedWrap}>
-            <View style={s.savedRow}><CheckBadge /><Text style={s.savedText}>Today's answer is saved</Text></View>
-            <Press onPress={openQA} style={s.viewBtn}><Text style={s.viewText}>View my answer</Text></Press>
+            <View style={s.savedRow}><CheckBadge /><Text style={s.savedText}>{t.answerSaved}</Text></View>
+            <Press onPress={openQA} style={s.viewBtn}><Text style={s.viewText}>{t.viewAnswer}</Text></Press>
           </View>
         ) : (
           <Press onPress={openQA} style={s.seeBtn}>
-            <Text style={s.seeText}>See today's question</Text>
+            <Text style={s.seeText}>{t.seeQuestion}</Text>
             <ChevronUp />
           </Press>
         )}
