@@ -75,7 +75,7 @@ const s = StyleSheet.create({
   wrist: { position: 'absolute', top: 0 },
   seeBtn: { height: 54, paddingHorizontal: 28, borderRadius: 27, backgroundColor: c.ink, flexDirection: 'row', alignItems: 'center', gap: 10, transform: [{ translateY: -80 }], ...shadow(c.ink, 0.25, 24, 10, 6) },
   seeText: { color: c.white, fontSize: 16, fontWeight: '600' },
-  savedWrap: { alignItems: 'center', gap: 10 },
+  savedWrap: { alignItems: 'center', gap: 10, transform: [{ translateY: -80 }] },
   savedRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   savedText: { fontSize: 13, color: c.sub },
   viewBtn: { height: 50, paddingHorizontal: 26, borderRadius: 25, borderWidth: 1, borderColor: c.border, backgroundColor: c.white, alignItems: 'center', justifyContent: 'center' },
