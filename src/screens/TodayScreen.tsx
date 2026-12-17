@@ -73,7 +73,7 @@ const s = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 18 },
   watchStage: { overflow: 'hidden' },
   wrist: { position: 'absolute', top: 0 },
-  seeBtn: { height: 54, paddingHorizontal: 28, borderRadius: 27, backgroundColor: c.ink, flexDirection: 'row', alignItems: 'center', gap: 10, ...shadow(c.ink, 0.25, 24, 10, 6) },
+  seeBtn: { height: 54, paddingHorizontal: 28, borderRadius: 27, backgroundColor: c.ink, flexDirection: 'row', alignItems: 'center', gap: 10, transform: [{ translateY: -12 }], ...shadow(c.ink, 0.25, 24, 10, 6) },
   seeText: { color: c.white, fontSize: 16, fontWeight: '600' },
   savedWrap: { alignItems: 'center', gap: 10 },
   savedRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
